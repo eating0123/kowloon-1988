@@ -1,0 +1,193 @@
+#hud .filmLaunch {
+  position: absolute;
+  left: var(--margin);
+  top: calc(var(--top) + 74px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  height: 38px;
+  color: #e8c389;
+  background: linear-gradient(115deg, #332e23ee, #10191be6);
+  border: 1px solid #e3bd765c;
+  gap: 0;
+  font-size: 13px;
+  letter-spacing: 0.11em;
+  box-shadow: 0 3px 14px #0106093b;
+}
+.filmLaunch button {
+  height: 100%;
+  padding: 0 12px;
+  gap: 6px;
+  letter-spacing: 0.1em;
+}
+.filmLaunch button + button {
+  color: #c4ccc7;
+  background: #0c171a9e;
+  border-left: 1px solid #e3bd764a;
+}
+#hud .filmLaunch button:focus-visible {
+  outline-offset: -4px;
+}
+#hud .filmLaunch button:hover {
+  background: #413a2d;
+  color: #ffe2b1;
+}
+.filmLaunch small {
+  font: 11px var(--mono);
+  color: #c6bba7;
+  margin-left: 6px;
+  letter-spacing: 0.07em;
+}
+.tourPanel {
+  display: none;
+}
+.touring #hud > :not(.tourPanel),
+.touring #viewport:after {
+  display: none !important;
+}
+.touring #viewport canvas {
+  cursor: default;
+}
+.touring .tourPanel {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: max(4.2vh, 20px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  padding: 16px 20px 9px;
+  width: min(calc(100vw - 32px), 610px);
+  background: #091012df;
+  transition:
+    opacity 0.32s,
+    transform 0.32s;
+}
+.touring #hud .tourPanel.quiet {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+}
+.touring #hud .tourPanel.quiet,
+.touring #hud .tourPanel.quiet * {
+  pointer-events: none;
+}
+.filmInfo,
+.filmBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.filmInfo {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: #eac791;
+  margin-bottom: 5px;
+}
+.filmInfo time {
+  font: 12px var(--mono);
+  color: #cad2ce;
+}
+.filmBar {
+  gap: 6px;
+}
+.filmBar button {
+  width: 34px;
+  height: 34px;
+}
+.filmBar .exitFilm {
+  font-size: 13px;
+  width: auto;
+  gap: 3px;
+  margin-left: 5px;
+}
+.filmBar .transport {
+  color: #e8bf82;
+  margin-left: -9px;
+}
+.filmBar .music[aria-pressed='true'] .muteLine {
+  display: none;
+}
+.scrub {
+  position: relative;
+  flex: 1;
+  min-width: 10px;
+  height: 20px;
+  margin: 0 12px 0 3px;
+}
+.scrub i {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, #e2b678 var(--progress), #576262 var(--progress));
+}
+.scrub b {
+  position: absolute;
+  top: 7px;
+  height: 6px;
+  width: 1px;
+  background: #d7d4c980;
+}
+.scrub i:after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: var(--progress);
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%);
+  background: #efd09c;
+  border-radius: 100%;
+  box-shadow: 0 1px 4px #080908;
+}
+@media (max-width: 700px) and (min-height: 481px) {
+  #hud .filmLaunch {
+    top: calc(var(--top) + 93px);
+    height: 34px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .touring .tourPanel {
+    padding: 12px 14px 7px;
+  }
+  .filmBar {
+    gap: 0;
+  }
+  .filmBar .exitFilm span {
+    display: none;
+  }
+}
+@media (max-height: 535px) and (min-width: 701px), (max-height: 480px) {
+  #hud .filmLaunch {
+    top: 50px;
+    height: 32px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 480px) and (max-width: 540px) {
+  #hud .filmLaunch {
+    top: 93px;
+  }
+}
+@media (min-width: 640px) and (max-width: 700px) and (min-height: 481px) {
+  #hud .filmLaunch {
+    top: calc(var(--top) + 48px);
+    left: calc(var(--margin) + 162px);
+    height: 36px;
+  }
+}
+
+@media (max-width: 700px) {
+  .filmLaunch button {
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  .filmLaunch small {
+    margin-left: 1px;
+  }
+}
+@media (max-width: 362px), (min-width: 640px) and (max-width: 700px) {
+  .filmLaunch button + button small {
+    display: none;
+  }
+}

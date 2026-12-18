@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.DS_Store
+.vite/
+*.log
+portable/
+.openai/
+.wrangler/
+.env*
+.dev.vars*
+*.wav
+*.mp4
+*.zip
+__pycache__/
+film-mux
