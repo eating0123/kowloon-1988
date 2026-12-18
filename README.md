@@ -2,6 +2,14 @@
 
 原生 Three.js、ES Modules 与 Vite 构建的可实时剖切建筑展品。两条无人商业窄巷连接街口与中央衙门。地块、室内与立面均为程序生成的艺术重构。模型单位为展品单位，未按历史测绘坐标复原。
 
+## 在线参观
+
+[互动展厅](https://kowloon-1988.pages.dev/) · [一镜到底](https://kowloon-1988.pages.dev/#flight) · [九段分镜](https://kowloon-1988.pages.dev/#tour)
+
+Cloudflare Pages 监听 `eating0123/kowloon-1988` 的 `main` 分支。推送或合并到该分支后，Pages 在仓库根目录运行 `npm test && npm run build`。通过测试和构建后，`dist/` 会发布到同一个展厅地址。首屏只加载展厅代码，按下播放键时再下载对应的配乐。部署记录可在 Cloudflare Pages 项目中查看。
+
+本地修改后，在仓库根目录提交并推送。请只暂存想公开的文件。无需提交 `dist/`、离线包或导出的影片。
+
 ## 运行
 
 在支持 WebGL 2 和硬件加速的浏览器里打开成品。工程使用 Node.js 22.12 和 npm 10 构建。
